@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a88a6">
+  <meta name="description" content="{{ profile.intro|default:''|striptags }}">
+  <link rel="canonical" href="{{ canonical_url|default:request.build_absolute_uri }}">
+  <meta property="og:title" content="{{ profile.name|default:'Portfolio' }} | {{ profile.role_title|default:'' }}">
+  <meta property="og:description" content="{{ profile.intro|default:''|striptags }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical_url|default:request.build_absolute_uri }}">
+  <meta property="og:image" content="{{ og_image_url|default:request.build_absolute_uri }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230a88a6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='36' fill='white'%3E{% if profile %}{{ profile.first_name|first|upper|urlencode }}{% else %}P{% endif %}%3C/text%3E%3C/svg%3E">
+  <title>{% block title %}{{ profile.name|default:"Portfolio" }} | {{ profile.role_title|default:"" }}{% endblock %}</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("theme"); } catch (error) { savedTheme = null; }
+      root.dataset.theme = savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      requestAnimationFrame(() => root.classList.add("theme-ready"));
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261223-hero-popup-polish">
+  <link rel="stylesheet" href="{% static 'css/portfolio-enhancements.css' %}?v=20261223-hero-popup-polish">
+  {% if profile %}<script src="{% static 'js/main.js' %}" defer></script>{% endif %}
+</head>
+<body{% if profile %} class="opening-screen-active"{% endif %}>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+  {% if profile %}<div class="opening-screen" id="opening-screen" role="status" aria-live="polite" aria-label="Loading portfolio"><div class="opening-copy"><p class="opening-name" aria-label="{{ profile.name }}"><span class="opening-given">{{ profile_given_names|default:profile.name|default:"Portfolio" }}</span>{% if profile_last_name %}<span class="opening-family">{{ profile_last_name }}</span>{% endif %}</p><p class="opening-role">{{ profile.role_title|default:"" }}</p><div class="opening-progress" aria-hidden="true"><span></span></div></div></div>{% endif %}
+  <main class="site-sheet" id="home" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% block dialogs %}{% endblock %}
+  {% include "portfolio_enhancements.html" %}
+  {% include "project_index.html" %}
+  {{ palette_data|json_script:"command-palette-data" }}
+  <div class="palette-backdrop" id="command-palette" aria-hidden="true" hidden>
+    <section class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 class="visually-hidden" id="palette-title">Search the portfolio</h2>
+      <div class="palette-search-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="palette-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="palette-results" aria-activedescendant="" placeholder="Search sections, projects, links and actions" autocomplete="off"><button type="button" data-palette-close aria-label="Close search">Esc</button></div>
+      <div class="palette-results" id="palette-results" role="listbox" aria-label="Search results"></div>
+      <p class="palette-empty" id="palette-empty" hidden>No results found.</p>
+      <footer class="palette-hints"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Shift</kbd> + <kbd>Enter</kbd> Live site</span><span><kbd>Esc</kbd> Close</span></footer>
+    </section>
+  </div>
+  {% if profile %}<div class="mobile-action-bar" id="mobile-action-bar" aria-label="Quick actions"><button class="button button-primary" type="button" data-open="contact">Hire me</button>{% if profile.has_resume %}<button class="button button-outline" type="button" data-open="resume">View Resume</button>{% endif %}</div>{% endif %}
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

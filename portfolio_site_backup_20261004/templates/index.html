@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ profile.name }} | Portfolio{% endblock %}
+
+{% block content %}
+  <header class="site-header">
+    <a class="brand" href="{% url 'index' %}" aria-label="{{ profile.name }} home">
+      <span class="brand-mark">{{ profile.name|first|upper }}</span>
+      <span class="brand-name">{{ profile.name }}</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link is-active" href="#home" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+      </a>
+      <button class="nav-link" type="button" data-open="about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About Me</span>
+      </button>
+      <button class="nav-link" type="button" data-open="contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2 1.6a15 15 0 0 0 5.8 5.8l1.6-2L21 14.4v3c0 1.1-.9 2-2 2C10.7 19.4 4.6 13.3 4.6 5c0-1.1.9-2 2-2z"/></svg><span>Contact Me</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-reveal">Welcome to my site</p>
+      <h1 class="hero-title hero-reveal" id="hero-title">Hi, I'm <span class="hero-name">{{ profile.name }}</span>, a<br>
+        <span class="role-lead">{{ profile.role_first }}</span>{% if profile.role_last %} <span class="role-accent">{{ profile.role_last }}.</span>{% else %}<span class="role-accent"> professional.</span>{% endif %}
+      </h1>
+      <p class="hero-intro hero-reveal">{{ profile.intro|truncatewords:28 }} <button class="text-link" type="button" data-open="about">See More..</button></p>
+      <div class="hero-actions hero-reveal">
+        <button class="button button-primary" type="button" data-open="contact">Hire me ! <span aria-hidden="true">↗</span></button>
+        <button class="button button-outline" type="button" data-open="projects">See My Project <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="hero-socials hero-reveal" aria-label="Social links">
+        {% if profile.email %}<a href="mailto:{{ profile.email }}" aria-label="Email {{ profile.name }}">@</a>{% endif %}
+        {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>{% endif %}
+        {% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener" aria-label="GitHub">GH</a>{% endif %}
+      </div>
+    </div>
+    <div class="portrait-wrap hero-reveal">
+      <div class="portrait-shape"></div>
+      {% if profile.photo %}
+        <img class="portrait" src="{{ profile.photo.url }}" alt="Portrait of {{ profile.name }}">
+      {% else %}
+        <div class="portrait portrait-fallback" role="img" aria-label="{{ profile.name }} profile placeholder">{{ profile.name|first|upper }}</div>
+      {% endif %}
+      <div class="class-chip"><span class="chip-sparkle">✦</span><span>{% if profile.graduation_year %}Class of <strong>{{ profile.graduation_year }}</strong>{% else %}Open to opportunities{% endif %}</span></div>
+      <span class="portrait-caption">Curious by nature. Building with purpose.</span>
+    </div>
+  </section>
+
+  <section class="explore-section" aria-labelledby="explore-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">A little more about me</p><h2 id="explore-title">Explore My Profile</h2></div>
+      <span class="section-index">01 <i></i> 09</span>
+    </div>
+    <div class="profile-grid">
+      <button class="profile-card tint-sky" type="button" data-open="education">
+        <span class="card-icon">🎓</span><span class="card-copy"><strong>Education</strong><small>Where it all began</small></span><span class="count-badge">{{ educations|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-tan" type="button" data-open="skills">
+        <span class="card-icon">💻</span><span class="card-copy"><strong>Technical Skills</strong><small>Tools of my trade</small></span><span class="count-badge">{{ skills|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-sky" type="button" data-open="projects">
+        <span class="card-icon">🚀</span><span class="card-copy"><strong>Projects</strong><small>Ideas made tangible</small></span><span class="count-badge">{{ projects|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-tan" type="button" data-open="internships">
+        <span class="card-icon">💼</span><span class="card-copy"><strong>Experience</strong><small>Learning by doing</small></span><span class="count-badge">{{ internships|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-sky" type="button" data-open="certifications">
+        <span class="card-icon">🏅</span><span class="card-copy"><strong>Certifications</strong><small>Learning in progress</small></span><span class="count-badge">{{ certifications|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-tan" type="button" data-open="achievements">
+        <span class="card-icon">🏆</span><span class="card-copy"><strong>Achievements</strong><small>Milestones that matter</small></span><span class="count-badge">{{ achievements|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-sky" type="button" data-open="activities">
+        <span class="card-icon">🌟</span><span class="card-copy"><strong>Extra-Curricular</strong><small>Outside the classroom</small></span><span class="count-badge">{{ activities|length }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-tan" type="button" data-open="goal">
+        <span class="card-icon">🎯</span><span class="card-copy"><strong>Career Goal</strong><small>The direction I'm headed</small></span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="profile-card tint-sky" type="button" data-open="contact">
+        <span class="card-icon">✉️</span><span class="card-copy"><strong>Contact &amp; Links</strong><small>Let's make something</small></span><span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+  <footer class="site-footer"><span>Made with care</span><span>{{ profile.name }} <i>·</i> {{ profile.graduation_year }}</span></footer>
+{% endblock %}
+
+{% block dialogs %}
+  <div class="modal-backdrop" id="profile-modal" aria-hidden="true">
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <header class="modal-header">
+        <div><span class="modal-kicker">A closer look</span><h2 id="modal-title"></h2></div>
+        <button class="modal-close" type="button" data-close aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-footer" id="modal-footer">
+        <button class="modal-step" type="button" data-open="contact" data-step="previous">← Previous</button>
+        <div class="modal-dots" id="modal-dots" aria-label="Profile sections"></div>
+        <button class="modal-step" type="button" data-open="skills" data-step="next">Next →</button>
+      </footer>
+    </section>
+  </div>
+
+  <template id="tpl-home" data-title="Welcome">
+    <div class="modal-intro"><span class="eyebrow">Currently exploring</span><h3>A thoughtful approach to building useful things.</h3><p>Take a look around my work, experience, and what I'm learning next.</p></div>
+    <button class="inline-action" type="button" data-open="about">Get to know me <span>↗</span></button>
+  </template>
+
+  <template id="tpl-about" data-title="About Me">
+    <div class="about-layout">
+      <div class="about-copy"><p class="eyebrow">A bit about me</p><h3>{{ profile.name }}</h3><p>{% if profile.about %}{{ profile.about|linebreaksbr }}{% else %}{{ profile.intro }}{% endif %}</p></div>
+      <div class="info-grid">
+        <div class="info-tile"><small>Name</small><strong>{{ profile.name }}</strong></div>
+        <div class="info-tile"><small>Branch</small><strong>{{ profile.branch|default:"Add in admin" }}</strong></div>
+        <div class="info-tile"><small>College</small><strong>{{ profile.college|default:"Add in admin" }}</strong></div>
+        <div class="info-tile"><small>Email</small><strong>{{ profile.email|default:"Add in admin" }}</strong></div>
+      </div>
+    </div>
+    <section class="language-section"><h4>Languages</h4><div class="language-chips">{% for language in profile.languages_list %}<span>{{ language }}</span>{% empty %}<p class="empty-state">No languages added yet. Add items from the admin panel.</p>{% endfor %}</div></section>
+    <div class="modal-actions">
+      {% if profile.resume %}<a class="button button-primary" href="{{ profile.resume.url }}" target="_blank" rel="noopener">Download Resume <span aria-hidden="true">↓</span></a>{% endif %}
+      <button class="button button-outline" type="button" data-open="education">View Education <span aria-hidden="true">↗</span></button>
+    </div>
+  </template>
+
+  <template id="tpl-education" data-title="Education">
+    <div class="education-banner"><span class="banner-icon">✦</span><div><span class="eyebrow">Academic background</span><h3>{{ profile.branch|default:"Your field of study" }}</h3></div></div>
+    <div class="info-grid education-grid">
+      <div class="info-tile"><small>Degree / Branch</small><strong>{{ profile.branch|default:"Add in admin" }}</strong></div>
+      <div class="info-tile"><small>College</small><strong>{{ profile.college|default:"Add in admin" }}</strong></div>
+      <div class="info-tile"><small>University</small><strong>{{ profile.university|default:"Add in admin" }}</strong></div>
+      {% if profile.graduation_year %}<div class="info-tile"><small>Graduation year</small><strong>{{ profile.graduation_year }}</strong></div>{% endif %}
+      {% if profile.cgpa %}<div class="info-tile"><small>CGPA / Percentage</small><strong>{{ profile.cgpa }}</strong></div>{% endif %}
+    </div>
+    <h3 class="timeline-heading">Academic Timeline</h3>
+    <div class="timeline-list">
+      {% for education in educations %}<article class="timeline-item"><span class="timeline-mark">🎓</span><div><div class="timeline-meta"><span>{{ education.institute }}</span><span class="year-pill {% if 'Present' in education.year %}is-present{% endif %}">{% if 'Present' in education.year %}<i></i>{% endif %}{{ education.year|default:"Year not set" }}</span></div><h3>{{ education.degree }}</h3>{% if education.score %}<span class="score-pill">{{ education.score }}</span>{% endif %}</div></article>
+      {% empty %}<p class="empty-state">No education entries yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+  </template>
+
+  <template id="tpl-skills" data-title="Technical Skills">
+    <p class="modal-lead">A growing toolkit for designing, building, and shipping useful work.</p>
+    <div class="skill-groups">
+      {% for category, category_skills in skill_groups.items %}
+        {% if category_skills %}<section class="skill-group"><h3>{{ category }}</h3>{% for skill in category_skills %}<div class="skill-row"><div class="skill-meta"><span>{{ skill.name }}</span><span>{{ skill.level }}%</span></div><div class="skill-track" role="progressbar" aria-label="{{ skill.name }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ skill.level }}"><span class="skill-fill" data-level="{{ skill.level }}"></span></div></div>{% endfor %}</section>{% endif %}
+      {% empty %}<p class="empty-state">No skills added yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+    {% if not skills %}<p class="empty-state">No skills added yet. Add items from the admin panel.</p>{% endif %}
+  </template>
+
+  <template id="tpl-projects" data-title="Selected Projects">
+    <div class="project-grid">
+      {% for project in projects %}
+        <article class="project-card">
+          <div class="project-visual">{% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }} project preview">{% else %}<span>{{ project.title|first|upper }}</span>{% endif %}</div>
+          <div class="project-content"><div class="project-heading"><h3>{{ project.title }}</h3>{% if project.date_label %}<span class="year-pill">{{ project.date_label }}</span>{% endif %}</div><p>{{ project.description }}</p><div class="tag-list">{% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}</div>
+            <div class="project-links">{% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}{% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">Live site ↗</a>{% endif %}</div>
+          </div>
+        </article>
+      {% empty %}<p class="empty-state">No projects added yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+  </template>
+
+  <template id="tpl-certifications" data-title="Certifications">
+    <div class="timeline-list">
+      {% for certification in certifications %}<article class="timeline-item"><span class="timeline-mark">✦</span><div><div class="timeline-meta"><span>{{ certification.issuer }}</span><span>{{ certification.year }}</span></div><h3>{{ certification.title }}</h3>{% if certification.description %}<p>{{ certification.description }}</p>{% endif %}{% if certification.credential_url %}<a class="text-link" href="{{ certification.credential_url }}" target="_blank" rel="noopener">View credential ↗</a>{% endif %}</div></article>
+      {% empty %}<p class="empty-state">No certifications added yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+  </template>
+
+  <template id="tpl-internships" data-title="Experience">
+    <div class="timeline-list">
+      {% for internship in internships %}<article class="timeline-item"><span class="timeline-mark">💼</span><div><div class="timeline-meta"><span>{{ internship.company }}</span><span class="year-pill {% if 'Present' in internship.period %}is-present{% endif %}">{% if 'Present' in internship.period %}<i></i>{% endif %}{{ internship.period|default:"Period not set" }}</span></div><h3>{{ internship.role }}</h3>{% if internship.description %}<p>{{ internship.description }}</p>{% endif %}</div></article>
+      {% empty %}<p class="empty-state">No experience entries yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+  </template>
+
+  <template id="tpl-activities" data-title="Extra-Curricular">
+    <div class="timeline-list">
+      {% for activity in activities %}<article class="timeline-item"><span class="timeline-mark">🌟</span><div><h3>{{ activity.title }}</h3>{% if activity.description %}<p>{{ activity.description }}</p>{% endif %}{% if activity.link_url %}<a class="button button-outline activity-link" href="{{ activity.link_url }}" target="_blank" rel="noopener">{{ activity.link_label|default:"Explore" }} <span aria-hidden="true">↗</span></a>{% endif %}</div></article>
+      {% empty %}<p class="empty-state">No extracurricular activities yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+  </template>
+
+  <template id="tpl-achievements" data-title="Achievements">
+    <div class="timeline-list">
+      {% for achievement in achievements %}<article class="timeline-item"><span class="timeline-mark">✧</span><div><div class="timeline-meta"><span>Milestone</span><span>{{ achievement.year }}</span></div><h3>{{ achievement.title }}</h3>{% if achievement.description %}<p>{{ achievement.description }}</p>{% endif %}</div></article>
+      {% empty %}<p class="empty-state">No achievements added yet. Add items from the admin panel.</p>{% endfor %}
+    </div>
+  </template>
+
+  <template id="tpl-goal" data-title="Career Goal">
+    <div class="goal-quote"><span class="quote-mark" aria-hidden="true">“</span><blockquote>{% if profile.career_goal %}{{ profile.career_goal }}{% else %}Add your career goal from the admin panel to share the direction you're working toward.{% endif %}</blockquote><span class="quote-attribution">— {{ profile.name }}</span></div>
+  </template>
+
+  <template id="tpl-contact" data-title="Contact &amp; Links">
+    <div class="contact-layout">
+      <div class="contact-side"><p class="eyebrow">Have a good one in mind?</p><h3>Let's start a conversation.</h3><p>I'm always happy to hear about interesting ideas, opportunities, and collaborations.</p>
+        <div class="social-links">{% if profile.email %}<a href="mailto:{{ profile.email }}"><span>✉</span> Email <b>↗</b></a>{% endif %}{% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" rel="noopener"><span>in</span> LinkedIn <b>↗</b></a>{% endif %}{% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener"><span>⌘</span> GitHub <b>↗</b></a>{% endif %}</div>
+      </div>
+      <form class="contact-form" method="post" action="{% url 'index' %}#contact" novalidate>
+        {% csrf_token %}
+        <label for="id_name">Name</label>{{ form.name }}{% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        <label for="id_email">Email</label>{{ form.email }}{% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        <label for="id_message">Message</label>{{ form.message }}{% for error in form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        <button class="button button-primary form-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </template>
+{% endblock %}
